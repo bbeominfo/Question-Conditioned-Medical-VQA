@@ -1,0 +1,29 @@
+# Shared settings for every run. Override any key from the command line, e.g.
+#   python -m src.train --model concat --seed 0 --set train.lr=3e-4 --set data.local_size=224
+paths:
+  processed_dir: 'C:\medvqa_data\processed'
+  feat_dir: 'C:\medvqa_data\features'
+  runs_dir: 'C:\medvqa_data\runs'
+
+data:
+  global_size: 224        # global expert: 224 px -> 16x16 tokens
+  local_size: 448         # local expert: 448 px -> 32x32 tokens (224 = same-resolution ablation)
+  question_feat: cls      # cls | mean (BiomedBERT)
+
+model:
+  d: 256
+  hidden: 512             # answer-head MLP width
+  dropout: 0.1            # on projected tokens and z
+  head_dropout: 0.3
+  rounds: 1               # communication rounds (shared weights); 0 = concat. Baselines ignore it
+
+train:
+  batch_size: 64
+  eval_batch_size: 256
+  lr: 1.0e-3
+  weight_decay: 1.0e-2
+  max_epochs: 40          # same budget for every model; the best val epoch is kept
+  schedule: cosine        # cosine | constant (per-step, after linear warmup)
+  warmup_epochs: 1
+  patience: null          # early stopping on val overall accuracy; null = off
+  grad_clip: 1.0

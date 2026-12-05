@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Data, cached features, checkpoints and run outputs (kept in C:\medvqa_data, never committed)
+data/
+medvqa_data/
+features/
+checkpoints/
+runs/
+*.pt
+*.pth
+*.npy
+*.npz
+*.h5
+*.zip
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Course handouts (not ours to redistribute)
+Guidelines.pdf
+Project_Proposal_Instructions.pdf
+Project_Title.pdf
+milestone_report_instructions.pdf
